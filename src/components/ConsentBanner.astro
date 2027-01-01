@@ -1,0 +1,33 @@
+---
+---
+
+<section
+  class="consent"
+  aria-labelledby="consent-title"
+  tabindex="-1"
+  data-consent
+  hidden
+>
+  <div class="wrap consent-inner">
+    <div>
+      <h2 id="consent-title">منقدر نعدّ الزيارات؟</h2>
+      <p>
+        إذا وافقت، منستخدم Google Analytics وملفات تعريف الارتباط لنعرف أيّ
+        حكايات عم تنقرا. إذا رفضت، ما منحمّلها والموقع بيضلّ متل ما هو.{" "}
+        <a href="/privacy/#analytics">التفاصيل</a>
+      </p>
+    </div>
+    <div class="consent-actions">
+      <button class="button consent-choice" type="button" data-choice="granted">
+        موافق
+      </button>
+      <button class="button consent-choice" type="button" data-choice="denied">
+        رفض
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../scripts/consent";
+</script>

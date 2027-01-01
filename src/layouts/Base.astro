@@ -1,7 +1,9 @@
 ---
 import Brand from "../components/Brand.astro";
+import ConsentBanner from "../components/ConsentBanner.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import { episodeAds, publisherId } from "../lib/ads";
+import { ownConsentBanner } from "../lib/analytics";
 import { brand, media, siteDescription } from "../lib/site";
 import "../styles/site.css";
 
@@ -109,9 +111,20 @@ const currentPage = (href: string) =>
           <nav aria-label="روابط الموقع">
             <a href="/contact/">تواصل معنا</a>
             <a href="/privacy/">الخصوصية</a>
+            {ownConsentBanner && (
+              <button
+                class="link-button"
+                type="button"
+                data-consent-settings
+                hidden
+              >
+                إعدادات الخصوصية
+              </button>
+            )}
           </nav>
         </div>
       </div>
     </footer>
+    {ownConsentBanner && <ConsentBanner />}
   </body>
 </html>

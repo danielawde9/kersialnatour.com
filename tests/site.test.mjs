@@ -41,6 +41,11 @@ test("pages are Arabic, canonical and fit the security policy", () => {
       /googlesyndication|<iframe|<style| style="/,
       page,
     );
+    // Nothing from Google may be in the page itself: consent comes first.
+    assert.doesNotMatch(html, /googletagmanager|google-analytics\.com/, page);
+    assert.equal(html.match(/data-consent(?=[ >])/g)?.length, 1, page);
+    assert.equal(html.match(/data-consent-settings/g)?.length, 1, page);
+    assert.match(html, /data-choice="granted"[^]*data-choice="denied"/, page);
     for (const [tag] of html.matchAll(/<script[^>]*>/g))
       assert.match(tag, / src="\/|application\/ld\+json/, page);
   }
@@ -57,5 +62,8 @@ test("only published episodes and covers ship", () => {
   assert.deepEqual(listed.map(([, slug]) => slug).sort(), slugs);
   for (const slug of slugs)
     assert.match(read(`episodes/${slug}/index.html`), /"@type":"VideoObject"/);
-  assert.match(read("robots.txt"), /kersialnatour\.com\/sitemap\.xml/);
+  assert.match(
+    read("robots.txt"),
+    /^Sitemap: https:\/\/kersialnatour\.com\/sitemap\.xml$/m,
+  );
 });
