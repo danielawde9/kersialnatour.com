@@ -13,8 +13,8 @@ const [episodes, posts] = await Promise.all([listEpisodes(), listPosts()]);
   seoTitle="كرسي الناطور | قصص لبنانية قصيرة ورعب وغموض"
   description="قصص لبنانية قصيرة من بناية قديمة في بيروت: رعب وغموض وحكايات جيران وعائلة باللهجة اللبنانية. شاهدها بالفيديو أو اقرأ نصوصها الكاملة. كلّها من الخيال."
 >
-  <section class="wrap hero" aria-labelledby="home-title">
-    <div class="hero-copy">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="wrap hero-copy">
       <h1 id="home-title">
         كل باب
         <br /> وراه <em>قصّة.</em>
@@ -27,17 +27,21 @@ const [episodes, posts] = await Promise.all([listEpisodes(), listPosts()]);
         تصفّح الحكايات <Arrow />
       </a>
     </div>
-    <figure class="hero-art">
+    <picture class="hero-art">
+      <source
+        media="(max-width: 860px)"
+        srcset={media.buildingTall}
+        width="860"
+        height="1099"
+      />
       <img
-        src={media.hero}
-        srcset={media.heroSizes.join(", ")}
-        sizes="(max-width: 690px) 90vw, (max-width: 1340px) 48vw, 640px"
-        alt="الناطور على كرسيّه الأبيض، قبالة باب مضاء."
-        width="850"
-        height="850"
+        src={media.building}
+        alt="بناية بيروتيّة قديمة بالليل، شبابيكها مضوّاية، وكرسي أبيض حدّ الباب."
+        width="1080"
+        height="900"
         fetchpriority="high"
       />
-    </figure>
+    </picture>
   </section>
   <section
     class="story-section"

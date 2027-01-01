@@ -1,36 +1,30 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { coverPath, episodePath } from "../lib/site";
-import Arrow from "./Arrow.astro";
+import { episodePath } from "../lib/site";
+import Scene from "./Scene.astro";
 
 interface Props {
   episode: CollectionEntry<"episodes">;
   heading?: "h2" | "h3";
 }
 const { episode, heading: Heading = "h3" } = Astro.props;
-const { title, description, cover, release } = episode.data;
+const { title, description, release } = episode.data;
 ---
 
 <article class="episode-card">
   <a href={episodePath(episode.id)}>
-    <img
-      src={coverPath(cover)}
-      alt=""
-      width="432"
-      height="768"
-      loading="lazy"
-      decoding="async"
-    />
-    <div class="episode-card-copy">
-      <Heading>
-        <bdi>{title}</bdi>
-      </Heading>
-      <p>
-        <bdi>{description}</bdi>
-      </p>
-      <span class="card-action">
-        {release ? "شاهد واقرأ" : "معاينة النصّ"} <Arrow />
-      </span>
+    <div class="scene-frame">
+      <Scene
+        slug={episode.id}
+        sizes="(max-width: 690px) 92vw, (max-width: 1100px) 46vw, 530px"
+      />
     </div>
+    <Heading>
+      <bdi>{title}</bdi>
+    </Heading>
+    <p>
+      <bdi>{description}</bdi>
+    </p>
+    {!release && <p class="draft-note">غير منشورة بعد</p>}
   </a>
 </article>

@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { postPath } from "../lib/site";
-import Arrow from "./Arrow.astro";
+import Scene from "./Scene.astro";
 
 interface Props {
   posts: CollectionEntry<"posts">[];
@@ -14,6 +14,9 @@ const { posts, heading: Heading } = Astro.props;
   {posts.map((post) => (
     <article>
       <a href={postPath(post.id)}>
+        <div class="scene-frame">
+          <Scene slug={post.id} sizes="(max-width: 690px) 30vw, 200px" />
+        </div>
         <div>
           <Heading>
             <bdi>{post.data.title}</bdi>
@@ -22,7 +25,6 @@ const { posts, heading: Heading } = Astro.props;
             <bdi>{post.data.description}</bdi>
           </p>
         </div>
-        <Arrow />
       </a>
     </article>
   ))}

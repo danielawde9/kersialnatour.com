@@ -10,6 +10,12 @@ const release = z.object({
   seconds: z.number().int().positive(),
   transcript: z.string().min(1),
 });
+// A film frame cut to 4:3, used by scripts/share-images.py.
+const still = z.object({
+  film: z.string().regex(/^\d\d-[a-z-]+$/),
+  frame: z.number().int().nonnegative(),
+  top: z.number().int().min(0).max(1110),
+});
 const seoDescription = z.string().min(110).max(165);
 
 const episodes = defineCollection({
@@ -28,6 +34,7 @@ const episodes = defineCollection({
     updatedAt: z.iso.datetime({ offset: true }).optional(),
     order: z.number().int().positive(),
     cover: z.string().regex(/^s\d\d-[a-z-]+$/),
+    still,
     release: import.meta.env.DEV ? release.optional() : release,
   }),
 });
@@ -38,6 +45,7 @@ const posts = defineCollection({
     title: z.string().min(1),
     description: z.string().min(1),
     seoDescription,
+    still,
     art: z.enum(["behind", "night"]),
     episodes: z.array(slug),
     publishedAt: z.iso.date(),

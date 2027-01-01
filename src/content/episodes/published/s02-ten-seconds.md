@@ -7,6 +7,7 @@ seoTitle: "عشر ثواني | قصة رعب قصيرة باللهجة اللب�
 seoDescription: "حين تنقطع الكهرباء، تسكت البناية كلّها عشر ثوانٍ، إلّا مستأجراً جديداً يعدّ بصوت عالٍ. قصة رعب قصيرة باللهجة اللبنانية: شاهدها أو اقرأ نصّها."
 topics: ["horror-mystery"]
 cover: "s02-ten-seconds"
+still: { film: "02-ten-seconds", frame: 1080, top: 760 }
 release:
   youtubeId: "t5BTt-guqqk"
   publishedAt: "2026-12-31T14:00:00+02:00"

@@ -1,0 +1,23 @@
+---
+import { scenePath } from "../lib/site";
+
+interface Props {
+  slug: string;
+  sizes: string;
+  first?: boolean;
+}
+const { slug, sizes, first = false } = Astro.props;
+---
+
+<img
+  class="scene"
+  src={scenePath(slug, 960)}
+  srcset={`${scenePath(slug, 560)} 560w, ${scenePath(slug, 960)} 960w`}
+  sizes={sizes}
+  alt=""
+  width="960"
+  height="720"
+  loading={first ? undefined : "lazy"}
+  decoding="async"
+  fetchpriority={first ? "high" : undefined}
+/>

@@ -40,13 +40,12 @@ function copyBrand() {
     192,
     192,
   );
-  for (const size of [480, 850, 1080])
-    webp(
-      join(channel, "brand/build/behind.png"),
-      join(media, `doorman-${size}.webp`),
-      size,
-      size,
-    );
+  webp(
+    join(channel, "brand/build/behind.png"),
+    join(media, "doorman.webp"),
+    850,
+    850,
+  );
 }
 
 function drawShareImages(stories) {

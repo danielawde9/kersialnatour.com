@@ -1,4 +1,4 @@
-"""Draws the 1200x630 share images and the site icons.
+"""Draws the share images, the site icons and the scenes cut from the films.
 
 Run by prepare-assets.mjs: share-images.py <channel dir> <public dir> <content dir>...
 """
@@ -72,6 +72,35 @@ def draw(destination, title, kicker, picture, window):
     image.save(destination, "JPEG", quality=86, optimize=True, progressive=True)
 
 
+def frame(film, number):
+    path = channel / "work" / film / "frames" / f"{number:04d}.png"
+    return Image.open(path).convert("RGB")
+
+
+def scene(slug, text):
+    """Cuts the frame named in the header to 4:3, in two sizes."""
+    found = re.search(
+        r'^still: \{ film: "([^"]+)", frame: (\d+), top: (\d+) \}$', text, re.M
+    )
+    if not found:
+        raise SystemExit(f"{slug} has no still")
+    top = int(found[3])
+    picture = frame(found[1], int(found[2])).crop((0, top, 1080, top + 810))
+    for width in (560, 960):
+        picture.resize((width, width * 3 // 4), Image.LANCZOS).save(
+            media / "scenes" / f"{slug}-{width}.webp", quality=84, method=6
+        )
+
+
+def building():
+    near = frame("02-ten-seconds", 20).crop((0, 1000, 1080, 1900))
+    near.save(media / "building.webp", quality=84, method=6)
+    far = frame("01-fridge", 289).crop((0, 330, 1080, 1710))
+    far.resize((860, 1099), Image.LANCZOS).save(
+        media / "building-tall.webp", quality=84, method=6
+    )
+
+
 def field(text, name):
     found = re.search(rf'^{name}: "(.+)"$', text, re.M)
     return found and found[1]
@@ -87,7 +116,9 @@ def icons():
 
 
 (media / "og").mkdir(parents=True, exist_ok=True)
+(media / "scenes").mkdir(exist_ok=True)
 icons()
+building()
 draw(
     media / "social.jpg",
     "كل باب وراه قصّة",
@@ -100,6 +131,7 @@ for directory in content:
         text = path.read_text()
         slug, cover = field(text, "slug"), field(text, "cover")
         title = field(text, "title")
+        scene(slug or path.stem, text)
         if cover:
             draw(
                 media / "og" / f"{slug}.jpg",

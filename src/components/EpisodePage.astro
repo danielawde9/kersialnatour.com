@@ -1,13 +1,11 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
 import AdSlot from "./AdSlot.astro";
-import Arrow from "./Arrow.astro";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import Byline from "./Byline.astro";
 import EpisodeCard from "./EpisodeCard.astro";
 import PostList from "./PostList.astro";
 import Share from "./Share.astro";
-import SocialLinks from "./SocialLinks.astro";
 import VideoPlayer from "./VideoPlayer.astro";
 import Base from "../layouts/Base.astro";
 import { listEpisodes, listPosts, neighbours } from "../lib/content";
@@ -99,7 +97,7 @@ const schema = release
         </div>
       )}
       <div>
-        <div class="reading">
+        <div class="reading story">
           <h2>نصّ الحكاية</h2>
           <Content />
         </div>
@@ -127,13 +125,6 @@ const schema = release
             <PostList posts={relatedPosts} heading="h3" />
           </section>
         )}
-        <div class="episode-follow">
-          <h2>تابع كرسي الناطور</h2>
-          <SocialLinks />
-          <a class="text-link" href="/episodes/">
-            كل القصص اللبنانية القصيرة <Arrow />
-          </a>
-        </div>
       </div>
     </div>
     {related.length > 0 && (

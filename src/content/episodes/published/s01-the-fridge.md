@@ -7,6 +7,7 @@ seoTitle: "البرّاد | قصة لبنانية قصيرة عن العائلة
 seoDescription: "باعوا برّاد أمّهم بعشرين دولاراً، والناطور وجد فيه ما لم يتوقّعه أحد. قصة لبنانية قصيرة عن العائلة والميراث: شاهدها بالفيديو أو اقرأ نصّها الكامل."
 topics: ["neighbors-family"]
 cover: "s01-the-fridge"
+still: { film: "01-fridge", frame: 692, top: 640 }
 release:
   youtubeId: "82W_7B-nCcc"
   publishedAt: "2026-12-30T21:05:00+02:00"

@@ -1,5 +1,6 @@
 ---
 import Reading from "../layouts/Reading.astro";
+import { media } from "../lib/site";
 import SocialLinks from "../components/SocialLinks.astro";
 ---
 
@@ -14,6 +15,14 @@ import SocialLinks from "../components/SocialLinks.astro";
     الناطور بيعرف أهل البناية من عشرين سنة. بكل حلقة بياخدنا عَ باب من الأبواب،
     ومنشوف شو مخبّى وراه.
   </p>
+  <img
+    class="figure"
+    src={media.doorman}
+    alt="الناطور من ضهرو، قاعد عَ كرسيّه الأبيض قبالة باب مضوّى."
+    width="850"
+    height="850"
+    loading="lazy"
+  />
   <h2>مين الناطور؟</h2>
   <p>
     هوّي يلّي بيخبّر الحكايات. منشوفو من ضهرو، قاعد عَ كرسي بلاستيك أبيض، وما منشوف

@@ -32,6 +32,7 @@ const {
   schema = [],
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const isHome = Astro.url.pathname === "/";
 const ogImage = new URL(image, Astro.site);
 const nav = [
   { href: "/", label: "الرئيسية" },
@@ -40,9 +41,7 @@ const nav = [
   { href: "/about/", label: "عن الناطور" },
 ];
 const currentPage = (href: string) =>
-  href === "/"
-    ? Astro.url.pathname === "/"
-    : Astro.url.pathname.startsWith(href);
+  href === "/" ? isHome : Astro.url.pathname.startsWith(href);
 ---
 
 <!doctype html>
@@ -52,7 +51,7 @@ const currentPage = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seoTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0b1326" />
+    <meta name="theme-color" content={isHome ? "#000d24" : "#f3f5f9"} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     {!noindex && <link rel="canonical" href={canonical} />}
@@ -103,7 +102,7 @@ const currentPage = (href: string) =>
     <a class="skip-link" href="#main">
       انتقل إلى المحتوى
     </a>
-    <header class="site-header">
+    <header class:list={["site-header", { "on-night": isHome }]}>
       <div class="wrap header-inner">
         <Brand />
         <nav aria-label="القائمة الرئيسية">

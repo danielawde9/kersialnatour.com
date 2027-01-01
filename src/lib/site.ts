@@ -11,10 +11,9 @@ export const channels = [
 
 export const media = {
   profile: "/media/profile.webp",
-  hero: "/media/doorman-850.webp",
-  heroSizes: [480, 850, 1080].map(
-    (width) => `/media/doorman-${width}.webp ${width}w`,
-  ),
+  doorman: "/media/doorman.webp",
+  building: "/media/building.webp",
+  buildingTall: "/media/building-tall.webp",
   social: "/media/social.jpg",
   logo: "/media/logo.png",
   icon: "/media/icon.png",
@@ -25,6 +24,8 @@ export const episodePath = (slug: string) => `/episodes/${slug}/`;
 export const postPath = (slug: string) => `/blog/${slug}/`;
 export const topicPath = (id: string) => `/topics/${id}/`;
 export const sharePath = (slug: string) => `/media/og/${slug}.jpg`;
+export const scenePath = (slug: string, width: 560 | 960) =>
+  `/media/scenes/${slug}-${width}.webp`;
 export const coverPath = (id: string) => `/media/${id}.webp`;
 export const youtubeShort = (id: string) =>
   `https://www.youtube.com/shorts/${id}`;

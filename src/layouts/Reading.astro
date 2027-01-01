@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Byline from "../components/Byline.astro";
+import Scene from "../components/Scene.astro";
 import Share from "../components/Share.astro";
 import type { Crumb } from "../lib/schema";
 import Base from "./Base.astro";
@@ -16,6 +17,7 @@ interface Props {
   noindex?: boolean;
   crumbs?: Crumb[];
   share?: boolean;
+  scene?: string;
   schema?: object[];
 }
 const {
@@ -29,6 +31,7 @@ const {
   noindex,
   crumbs,
   share = false,
+  scene,
   schema,
 } = Astro.props;
 ---
@@ -54,6 +57,11 @@ const {
       </p>
       {publishedAt && <Byline publishedAt={publishedAt} />}
     </header>
+    {scene && (
+      <div class="scene-frame article-scene">
+        <Scene slug={scene} sizes="(max-width: 800px) 92vw, 720px" first />
+      </div>
+    )}
     <div class="reading">
       <slot />
     </div>

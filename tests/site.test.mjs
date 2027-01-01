@@ -63,6 +63,15 @@ test("only published episodes and covers ship", () => {
     /^s\d\d-/.test(file),
   );
   assert.deepEqual(covers.sort(), published.map(({ cover }) => cover).sort());
+  const scenes = readdirSync(assets + "media/scenes").map((file) =>
+    file.replace(/-\d+\.webp$/, ""),
+  );
+  assert.ok(scenes.length);
+  for (const slug of scenes)
+    assert.ok(
+      pages.some((page) => page.endsWith(`/${slug}/index.html`)),
+      slug,
+    );
   const listed = [
     ...read("sitemap.xml").matchAll(/\/episodes\/([a-z0-9-]+)\//g),
   ];

@@ -21,6 +21,7 @@ pnpm preview
 ## Publish
 
 - **Episode:** once its video is public, run `node scripts/release-story.mjs <draft.md> <YouTube ID> <timeline.json>`. It refuses a video that is unlisted, private or on another channel. It takes the date and length from YouTube, adds the story, makes its images and runs all checks. Never commit an unreleased story: this repository is public.
+- **Scene picture:** each story and article names the film frame shown on its card: `still: { film, frame, top }`, where `top` is how far down the 1080-wide frame the picture starts. Use released films only.
 - **Article:** add a Markdown or MDX file to `src/content/blog/`, then run `pnpm run assets` for its share image.
 - **Later edits:** set `updatedAt` only when the text really changed. Search engines see it.
 
