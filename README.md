@@ -38,6 +38,7 @@ Everything here is made at build time from the story and article files: titles, 
 `public/_headers` sets both.
 
 - Styles, scripts and fonts have hashed names and are cached for a year. Images are cached for a day. Pages are checked against their ETag on each visit, so a new version appears at once.
+- `_headers` also applies to "not found" answers, so a Cloudflare response header rule on the zone sets `no-store` on every error. Without it, a visitor who arrives during a deploy could keep a missing stylesheet for a year.
 - The Content-Security-Policy allows only this site's own files, the YouTube player, which loads after a click, and Google Analytics, which loads after consent. Turning on ads means adding Google's ad sources to it.
 
 ## Analytics and consent
