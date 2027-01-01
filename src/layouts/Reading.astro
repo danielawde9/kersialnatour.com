@@ -1,39 +1,62 @@
 ---
-import Arrow from "../components/Arrow.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Byline from "../components/Byline.astro";
+import Share from "../components/Share.astro";
+import type { Crumb } from "../lib/schema";
 import Base from "./Base.astro";
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description: string;
-  article?: boolean;
+  seoDescription?: string;
+  image?: string;
+  publishedAt?: string;
+  updatedAt?: string;
   noindex?: boolean;
-  back?: { href: string; label: string };
+  crumbs?: Crumb[];
+  share?: boolean;
+  schema?: object[];
 }
-const { title, description, article, noindex, back } = Astro.props;
+const {
+  title,
+  seoTitle,
+  description,
+  seoDescription = description,
+  image,
+  publishedAt,
+  updatedAt,
+  noindex,
+  crumbs,
+  share = false,
+  schema,
+} = Astro.props;
 ---
 
 <Base
   title={title}
-  description={description}
-  article={article}
+  seoTitle={seoTitle}
+  description={seoDescription}
+  image={image}
+  publishedAt={publishedAt}
+  updatedAt={updatedAt}
   noindex={noindex}
+  schema={schema}
 >
   <article class="wrap narrow-page">
     <header class="page-heading">
-      {back && (
-        <a class="text-link back-link" href={back.href}>
-          <Arrow /> {back.label}
-        </a>
-      )}
+      {crumbs && <Breadcrumbs crumbs={crumbs} />}
       <h1>
         <bdi>{title}</bdi>
       </h1>
       <p>
         <bdi>{description}</bdi>
       </p>
+      {publishedAt && <Byline publishedAt={publishedAt} />}
     </header>
     <div class="reading">
       <slot />
     </div>
+    {share && <Share title={title} />}
   </article>
 </Base>

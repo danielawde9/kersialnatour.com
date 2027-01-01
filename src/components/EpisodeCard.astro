@@ -5,8 +5,9 @@ import Arrow from "./Arrow.astro";
 
 interface Props {
   episode: CollectionEntry<"episodes">;
+  heading?: "h2" | "h3";
 }
-const { episode } = Astro.props;
+const { episode, heading: Heading = "h3" } = Astro.props;
 const { title, description, cover, release } = episode.data;
 ---
 
@@ -21,9 +22,9 @@ const { title, description, cover, release } = episode.data;
       decoding="async"
     />
     <div class="episode-card-copy">
-      <h3>
+      <Heading>
         <bdi>{title}</bdi>
-      </h3>
+      </Heading>
       <p>
         <bdi>{description}</bdi>
       </p>

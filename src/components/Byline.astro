@@ -1,0 +1,17 @@
+---
+import { readableDate } from "../lib/dates";
+import { brand } from "../lib/site";
+
+interface Props {
+  publishedAt: string;
+}
+const { publishedAt } = Astro.props;
+---
+
+<p class="byline">
+  <a href="/about/" rel="author">
+    {brand}
+  </a>
+  <span aria-hidden="true">·</span>
+  <time datetime={publishedAt}>{readableDate(publishedAt)}</time>
+</p>

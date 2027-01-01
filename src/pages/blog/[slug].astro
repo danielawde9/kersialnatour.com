@@ -2,6 +2,8 @@
 import { render, type CollectionEntry } from "astro:content";
 import Reading from "../../layouts/Reading.astro";
 import { listPosts } from "../../lib/content";
+import { article, breadcrumbs } from "../../lib/schema";
+import { postPath, sharePath } from "../../lib/site";
 
 export async function getStaticPaths() {
   return (await listPosts()).map((post) => ({
@@ -10,14 +12,39 @@ export async function getStaticPaths() {
   }));
 }
 const { post } = Astro.props as { post: CollectionEntry<"posts"> };
+const { title, description, seoDescription, publishedAt, updatedAt } =
+  post.data;
 const { Content } = await render(post);
+const path = postPath(post.id);
+const image = sharePath(post.id);
+const crumbs = [
+  { label: "الرئيسية", href: "/" },
+  { label: "المدوّنة", href: "/blog/" },
+  { label: title, href: path },
+];
 ---
 
 <Reading
-  title={post.data.title}
-  description={post.data.description}
-  article
-  back={{ href: "/blog/", label: "المدوّنة" }}
+  title={title}
+  description={description}
+  seoDescription={seoDescription}
+  image={image}
+  publishedAt={publishedAt}
+  updatedAt={updatedAt}
+  crumbs={crumbs}
+  share
+  schema={[
+    article({
+      type: "BlogPosting",
+      path,
+      headline: title,
+      description: seoDescription,
+      image,
+      publishedAt,
+      updatedAt,
+    }),
+    breadcrumbs(path, crumbs),
+  ]}
 >
   <Content />
 </Reading>

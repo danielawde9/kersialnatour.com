@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<div class="share" data-share data-url={url} data-title={title} hidden>
+  <button class="share-button" type="button" data-share-open hidden>
+    شارك
+  </button>
+  <button class="share-button" type="button" data-share-copy>
+    انسخ الرابط
+  </button>
+  <span role="status" data-share-status></span>
+</div>
+
+<script>
+  import "../scripts/share";
+</script>

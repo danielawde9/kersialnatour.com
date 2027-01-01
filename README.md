@@ -16,14 +16,21 @@ pnpm preview
 
 `pnpm run ci` runs the type check, format check, build and tests.
 
-`pnpm dev` and `pnpm run assets` are for the channel's own Mac. They regenerate `public/media` from the original artwork, which is not in this repository, and need `cwebp` and `sips`.
+`pnpm dev` and `pnpm run assets` are for the channel's own Mac. They regenerate `public/media` from the original artwork, which is not in this repository, and need `cwebp` and the channel's Python environment.
 
 ## Publish
 
-- **Episode:** add a Markdown file to `src/content/episodes/published/` with its public YouTube ID and release time. Run `pnpm run assets` to make its cover. Never commit an unreleased story: this repository is public.
-- **Article:** add a Markdown or MDX file to `src/content/blog/`.
+- **Episode:** once its video is public, run `node scripts/release-story.mjs <draft.md> <YouTube ID> <timeline.json>`. It refuses a video that is unlisted, private or on another channel. It takes the date and length from YouTube, adds the story, makes its images and runs all checks. Never commit an unreleased story: this repository is public.
+- **Article:** add a Markdown or MDX file to `src/content/blog/`, then run `pnpm run assets` for its share image.
+- **Later edits:** set `updatedAt` only when the text really changed. Search engines see it.
 
 A push to `main` is checked, built and deployed by Cloudflare Workers Builds.
+
+## Search and sharing
+
+Everything here is made at build time from the story and article files: titles, descriptions, structured data, `/sitemap.xml` with video entries, `/rss.xml`, and a 1200×630 share image per story and article. The topic pages in `src/lib/topics.ts` appear by themselves, with their links and sitemap entries, once two released stories share a topic.
+
+`public/_redirects` sends addresses without a final slash to the right one with a permanent redirect. Static redirects do not use the Worker.
 
 ## Caching and security
 

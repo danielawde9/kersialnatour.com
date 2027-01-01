@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { postPath } from "../lib/site";
+import Arrow from "./Arrow.astro";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+  heading: "h2" | "h3";
+}
+const { posts, heading: Heading } = Astro.props;
+---
+
+<div class="post-list">
+  {posts.map((post) => (
+    <article>
+      <a href={postPath(post.id)}>
+        <div>
+          <Heading>
+            <bdi>{post.data.title}</bdi>
+          </Heading>
+          <p>
+            <bdi>{post.data.description}</bdi>
+          </p>
+        </div>
+        <Arrow />
+      </a>
+    </article>
+  ))}
+</div>

@@ -1,0 +1,28 @@
+---
+import EpisodeIndex from "../../components/EpisodeIndex.astro";
+import { listTopics } from "../../lib/content";
+import { topicPath } from "../../lib/site";
+import { topics } from "../../lib/topics";
+
+export async function getStaticPaths() {
+  return (await listTopics()).map(({ id, episodes }) => ({
+    params: { topic: id },
+    props: { id, episodes },
+  }));
+}
+const { id, episodes } = Astro.props;
+const { title, seoTitle, description, intro } = topics[id];
+---
+
+<EpisodeIndex
+  title={title}
+  seoTitle={seoTitle}
+  description={description}
+  intro={intro}
+  crumbs={[
+    { label: "الرئيسية", href: "/" },
+    { label: "الحكايات", href: "/episodes/" },
+    { label: title, href: topicPath(id) },
+  ]}
+  episodes={episodes}
+/>

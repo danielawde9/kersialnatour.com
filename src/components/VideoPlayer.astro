@@ -18,7 +18,7 @@ const { title, id, poster } = Astro.props;
       data-title={title}
       aria-label={`شغّل ${title}`}
     >
-      <img src={poster} alt="" width="432" height="768" />
+      <img src={poster} alt="" width="432" height="768" fetchpriority="high" />
       <span class="play" aria-hidden="true">
         <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
           <path d="M8 4.8v14.4L19 12 8 4.8Z" />

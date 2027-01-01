@@ -1,0 +1,17 @@
+/index.html / 301
+/about /about/ 301
+/about/index.html /about/ 301
+/contact /contact/ 301
+/contact/index.html /contact/ 301
+/privacy /privacy/ 301
+/privacy/index.html /privacy/ 301
+/blog /blog/ 301
+/blog/index.html /blog/ 301
+/episodes /episodes/ 301
+/episodes/index.html /episodes/ 301
+/blog/:slug /blog/:slug/ 301
+/blog/:slug/index.html /blog/:slug/ 301
+/episodes/:slug /episodes/:slug/ 301
+/episodes/:slug/index.html /episodes/:slug/ 301
+/topics/:slug /topics/:slug/ 301
+/topics/:slug/index.html /topics/:slug/ 301

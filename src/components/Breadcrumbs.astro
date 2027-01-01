@@ -1,0 +1,23 @@
+---
+import type { Crumb } from "../lib/schema";
+
+interface Props {
+  crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="مسار الصفحة">
+  <ol>
+    {crumbs.map(({ label, href }, index) => (
+      <li>
+        <a
+          href={href}
+          aria-current={index === crumbs.length - 1 ? "page" : undefined}
+        >
+          <bdi>{label}</bdi>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

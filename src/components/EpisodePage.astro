@@ -1,58 +1,87 @@
 ---
-import Arrow from "./Arrow.astro";
 import { render, type CollectionEntry } from "astro:content";
 import AdSlot from "./AdSlot.astro";
+import Arrow from "./Arrow.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import Byline from "./Byline.astro";
+import EpisodeCard from "./EpisodeCard.astro";
+import PostList from "./PostList.astro";
+import Share from "./Share.astro";
 import SocialLinks from "./SocialLinks.astro";
 import VideoPlayer from "./VideoPlayer.astro";
 import Base from "../layouts/Base.astro";
-import { brand, coverPath, youtubeEmbed } from "../lib/site";
+import { listEpisodes, listPosts, neighbours } from "../lib/content";
+import { article, breadcrumbs, video, videoId } from "../lib/schema";
+import { coverPath, episodePath, sharePath, youtubeEmbed } from "../lib/site";
 
 interface Props {
   episode: CollectionEntry<"episodes">;
 }
 const { episode } = Astro.props;
-const { title, description, cover, release } = episode.data;
+const { title, seoTitle, seoDescription, description, cover, release } =
+  episode.data;
 const { Content } = await render(episode);
+const [episodes, posts] = await Promise.all([listEpisodes(), listPosts()]);
+const { previous, next, related } = neighbours(episode, episodes);
+const relatedPosts = posts.filter(({ data }) =>
+  data.episodes.includes(episode.id),
+);
+const path = episodePath(episode.id);
 const poster = coverPath(cover);
-const videoData = release && {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  name: title,
-  description,
-  inLanguage: "ar-LB",
-  thumbnailUrl: new URL(poster, Astro.site).href,
-  uploadDate: release.publishedAt,
-  embedUrl: youtubeEmbed(release.youtubeId),
-  publisher: { "@type": "Organization", name: brand },
-};
+const image = sharePath(episode.id);
+const crumbs = [
+  { label: "الرئيسية", href: "/" },
+  { label: "الحكايات", href: "/episodes/" },
+  { label: title, href: path },
+];
+const schema = release
+  ? [
+      article({
+        type: "Article",
+        path,
+        headline: title,
+        description: seoDescription,
+        image,
+        publishedAt: release.publishedAt,
+        updatedAt: episode.data.updatedAt,
+        videoId: videoId(path),
+      }),
+      video({
+        path,
+        name: title,
+        description: seoDescription,
+        thumbnail: poster,
+        uploadDate: release.publishedAt,
+        seconds: release.seconds,
+        embedUrl: youtubeEmbed(release.youtubeId),
+        transcript: release.transcript,
+      }),
+      breadcrumbs(path, crumbs),
+    ]
+  : [];
 ---
 
 <Base
   title={title}
-  description={description}
-  image={poster}
-  article
+  seoTitle={seoTitle}
+  description={seoDescription}
+  image={image}
+  publishedAt={release?.publishedAt}
+  updatedAt={episode.data.updatedAt}
   noindex={!release}
   ads={Boolean(release)}
+  schema={schema}
 >
-  {videoData && (
-    <script
-      slot="head"
-      type="application/ld+json"
-      set:html={JSON.stringify(videoData).replace(/</g, "\\u003c")}
-    />
-  )}
   <article class="wrap episode-page">
     <header class="page-heading">
-      <a class="text-link back-link" href="/#episodes">
-        <Arrow /> كل الحكايات
-      </a>
+      <Breadcrumbs crumbs={crumbs} />
       <h1>
         <bdi>{title}</bdi>
       </h1>
       <p>
         <bdi>{description}</bdi>
       </p>
+      {release && <Byline publishedAt={release.publishedAt} />}
     </header>
     <div class="episode-layout">
       {release ? (
@@ -74,12 +103,48 @@ const videoData = release && {
           <h2>نصّ الحكاية</h2>
           <Content />
         </div>
+        {release && <Share title={title} />}
         {release && <AdSlot />}
+        {(previous || next) && (
+          <nav class="story-nav" aria-label="الحكاية السابقة والتالية">
+            {previous && (
+              <a href={episodePath(previous.id)}>
+                <span>الحكاية السابقة</span>
+                <bdi>{previous.data.title}</bdi>
+              </a>
+            )}
+            {next && (
+              <a class="story-next" href={episodePath(next.id)}>
+                <span>الحكاية التالية</span>
+                <bdi>{next.data.title}</bdi>
+              </a>
+            )}
+          </nav>
+        )}
+        {relatedPosts.length > 0 && (
+          <section class="episode-follow">
+            <h2>من ورا هالحكاية</h2>
+            <PostList posts={relatedPosts} heading="h3" />
+          </section>
+        )}
         <div class="episode-follow">
           <h2>تابع كرسي الناطور</h2>
           <SocialLinks />
+          <a class="text-link" href="/episodes/">
+            كل القصص اللبنانية القصيرة <Arrow />
+          </a>
         </div>
       </div>
     </div>
+    {related.length > 0 && (
+      <section class="related">
+        <h2>حكايات تانية من البناية</h2>
+        <div class="episode-grid">
+          {related.map((other) => (
+            <EpisodeCard episode={other} />
+          ))}
+        </div>
+      </section>
+    )}
   </article>
 </Base>

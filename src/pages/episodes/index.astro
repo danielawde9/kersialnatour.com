@@ -1,0 +1,33 @@
+---
+import EpisodeIndex from "../../components/EpisodeIndex.astro";
+import { listEpisodes, listTopics } from "../../lib/content";
+import { topicPath } from "../../lib/site";
+import { topics } from "../../lib/topics";
+
+const [episodes, collections] = await Promise.all([
+  listEpisodes(),
+  listTopics(),
+]);
+---
+
+<EpisodeIndex
+  title="قصص لبنانية قصيرة"
+  seoTitle="قصص لبنانية قصيرة مكتوبة ومصوّرة | كرسي الناطور"
+  description="كلّ قصص كرسي الناطور في صفحة واحدة: قصص قصيرة مكتوبة باللهجة اللبنانية عن الجيران والعائلة والغموض، مع فيديو ثلاثي الأبعاد لكلّ حكاية. كلّها من الخيال."
+  intro="كلّ حكاية وراء باب من أبواب البناية نفسها في بيروت. شاهدها بالفيديو، أو اقرأ نصّها باللهجة اللبنانية."
+  crumbs={[
+    { label: "الرئيسية", href: "/" },
+    { label: "الحكايات", href: "/episodes/" },
+  ]}
+  episodes={episodes}
+>
+  {collections.length > 0 && (
+    <ul class="social-links" slot="heading" aria-label="مواضيع الحكايات">
+      {collections.map(({ id }) => (
+        <li>
+          <a href={topicPath(id)}>{topics[id].title}</a>
+        </li>
+      ))}
+    </ul>
+  )}
+</EpisodeIndex>

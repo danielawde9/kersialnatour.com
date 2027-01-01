@@ -40,25 +40,26 @@ function copyBrand() {
     192,
     192,
   );
-  webp(
-    join(channel, "brand/build/behind.png"),
-    join(media, "doorman.webp"),
-    850,
-    850,
-  );
-  execFileSync(
-    "sips",
-    [
-      "-s",
-      "format",
-      "jpeg",
-      "-Z",
-      "1080",
+  for (const size of [480, 850, 1080])
+    webp(
       join(channel, "brand/build/behind.png"),
-      "--out",
-      join(media, "social.jpg"),
+      join(media, `doorman-${size}.webp`),
+      size,
+      size,
+    );
+}
+
+function drawShareImages(stories) {
+  execFileSync(
+    join(channel, "work/.venv/bin/python"),
+    [
+      join(site, "scripts/share-images.py"),
+      channel,
+      publicDir,
+      join(site, "src/content/blog"),
+      ...stories,
     ],
-    { timeout: 15000 },
+    { stdio: "inherit", timeout: 60000 },
   );
 }
 
@@ -85,8 +86,10 @@ rmSync(media, { recursive: true, force: true });
 mkdirSync(media, { recursive: true });
 copyBrand();
 copyCovers(published);
+drawShareImages(preview ? [published, privateDrafts] : [published]);
 if (preview) {
-  copyFileSync(join(site, "public/_headers"), join(publicDir, "_headers"));
+  for (const file of ["_headers", "_redirects"])
+    copyFileSync(join(site, "public", file), join(publicDir, file));
   copyCovers(privateDrafts);
   rmSync(draftLink, { force: true });
   symlinkSync(privateDrafts, draftLink);

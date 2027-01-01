@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import EpisodeCard from "./EpisodeCard.astro";
+import Base from "../layouts/Base.astro";
+import { breadcrumbs, type Crumb } from "../lib/schema";
+
+interface Props {
+  title: string;
+  seoTitle: string;
+  description: string;
+  intro: string;
+  crumbs: Crumb[];
+  episodes: CollectionEntry<"episodes">[];
+}
+const { title, seoTitle, description, intro, crumbs, episodes } = Astro.props;
+---
+
+<Base
+  title={title}
+  seoTitle={seoTitle}
+  description={description}
+  schema={[breadcrumbs(Astro.url.pathname, crumbs)]}
+>
+  <div class="wrap episode-page">
+    <header class="page-heading">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>{title}</h1>
+      <p>{intro}</p>
+      <slot name="heading" />
+    </header>
+    <div class="episode-grid">
+      {episodes.map((episode) => (
+        <EpisodeCard episode={episode} heading="h2" />
+      ))}
+    </div>
+    <slot />
+  </div>
+</Base>
