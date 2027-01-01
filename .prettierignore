@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+public/_headers
+.astro/
+.cloudflare/
+.preview-public/
+artifacts/
+public/media/
+src/content/episodes/drafts

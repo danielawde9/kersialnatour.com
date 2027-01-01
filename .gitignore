@@ -1,0 +1,13 @@
+node_modules/
+.astro/
+.cloudflare/
+.wrangler/
+dist/
+artifacts/
+.env*
+.dev.vars*
+.DS_Store
+
+# Unreleased stories, linked in for local previews only
+.preview-public/
+/src/content/episodes/drafts

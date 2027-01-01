@@ -1,0 +1,19 @@
+---
+import { episodeAds } from "../lib/ads";
+---
+
+{episodeAds && (
+  <aside class="ad-slot" aria-label="إعلان">
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={episodeAds.publisherId}
+      data-ad-slot={episodeAds.slot}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}

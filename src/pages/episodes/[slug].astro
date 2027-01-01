@@ -1,0 +1,14 @@
+---
+import EpisodePage from "../../components/EpisodePage.astro";
+import { listEpisodes } from "../../lib/content";
+
+export async function getStaticPaths() {
+  return (await listEpisodes()).map((episode) => ({
+    params: { slug: episode.id },
+    props: { episode },
+  }));
+}
+const { episode } = Astro.props;
+---
+
+<EpisodePage episode={episode} />

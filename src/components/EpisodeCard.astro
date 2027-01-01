@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { coverPath, episodePath } from "../lib/site";
+import Arrow from "./Arrow.astro";
+
+interface Props {
+  episode: CollectionEntry<"episodes">;
+}
+const { episode } = Astro.props;
+const { title, description, cover, release } = episode.data;
+---
+
+<article class="episode-card">
+  <a href={episodePath(episode.id)}>
+    <img
+      src={coverPath(cover)}
+      alt=""
+      width="432"
+      height="768"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="episode-card-copy">
+      <h3>
+        <bdi>{title}</bdi>
+      </h3>
+      <p>
+        <bdi>{description}</bdi>
+      </p>
+      <span class="card-action">
+        {release ? "شاهد واقرأ" : "معاينة النصّ"} <Arrow />
+      </span>
+    </div>
+  </a>
+</article>

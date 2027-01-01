@@ -1,0 +1,85 @@
+---
+import Arrow from "./Arrow.astro";
+import { render, type CollectionEntry } from "astro:content";
+import AdSlot from "./AdSlot.astro";
+import SocialLinks from "./SocialLinks.astro";
+import VideoPlayer from "./VideoPlayer.astro";
+import Base from "../layouts/Base.astro";
+import { brand, coverPath, youtubeEmbed } from "../lib/site";
+
+interface Props {
+  episode: CollectionEntry<"episodes">;
+}
+const { episode } = Astro.props;
+const { title, description, cover, release } = episode.data;
+const { Content } = await render(episode);
+const poster = coverPath(cover);
+const videoData = release && {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: title,
+  description,
+  inLanguage: "ar-LB",
+  thumbnailUrl: new URL(poster, Astro.site).href,
+  uploadDate: release.publishedAt,
+  embedUrl: youtubeEmbed(release.youtubeId),
+  publisher: { "@type": "Organization", name: brand },
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  image={poster}
+  article
+  noindex={!release}
+  ads={Boolean(release)}
+>
+  {videoData && (
+    <script
+      slot="head"
+      type="application/ld+json"
+      set:html={JSON.stringify(videoData).replace(/</g, "\\u003c")}
+    />
+  )}
+  <article class="wrap episode-page">
+    <header class="page-heading">
+      <a class="text-link back-link" href="/#episodes">
+        <Arrow /> كل الحكايات
+      </a>
+      <h1>
+        <bdi>{title}</bdi>
+      </h1>
+      <p>
+        <bdi>{description}</bdi>
+      </p>
+    </header>
+    <div class="episode-layout">
+      {release ? (
+        <VideoPlayer title={title} id={release.youtubeId} poster={poster} />
+      ) : (
+        <div class="video-panel">
+          <img
+            class="draft-poster"
+            src={poster}
+            width="432"
+            height="768"
+            alt=""
+          />
+          <p>معاينة محليّة. رابط الفيديو بيتضاف بس تصير الحلقة منشورة.</p>
+        </div>
+      )}
+      <div>
+        <div class="reading">
+          <h2>نصّ الحكاية</h2>
+          <Content />
+        </div>
+        {release && <AdSlot />}
+        <div class="episode-follow">
+          <h2>تابع كرسي الناطور</h2>
+          <SocialLinks />
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>

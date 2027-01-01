@@ -1,0 +1,39 @@
+---
+import Arrow from "../components/Arrow.astro";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  article?: boolean;
+  noindex?: boolean;
+  back?: { href: string; label: string };
+}
+const { title, description, article, noindex, back } = Astro.props;
+---
+
+<Base
+  title={title}
+  description={description}
+  article={article}
+  noindex={noindex}
+>
+  <article class="wrap narrow-page">
+    <header class="page-heading">
+      {back && (
+        <a class="text-link back-link" href={back.href}>
+          <Arrow /> {back.label}
+        </a>
+      )}
+      <h1>
+        <bdi>{title}</bdi>
+      </h1>
+      <p>
+        <bdi>{description}</bdi>
+      </p>
+    </header>
+    <div class="reading">
+      <slot />
+    </div>
+  </article>
+</Base>

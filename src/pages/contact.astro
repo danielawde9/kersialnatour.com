@@ -1,0 +1,17 @@
+---
+import Reading from "../layouts/Reading.astro";
+import { channels } from "../lib/site";
+---
+
+<Reading
+  title="تواصل معنا"
+  description="للأسئلة عن الحكايات، وللاقتراحات والتعاون."
+>
+  <p>
+    ابعتولنا رسالة خاصة على حساب كرسي الناطور على إنستغرام. ولطلبات الخصوصية،
+    اكتبوا «الخصوصية» بأوّل الرسالة.
+  </p>
+  <a class="button primary" href={channels[1].url}>
+    راسلنا على <bdi lang="en">Instagram</bdi>
+  </a>
+</Reading>

@@ -1,0 +1,117 @@
+---
+import Brand from "../components/Brand.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { episodeAds, publisherId } from "../lib/ads";
+import { brand, media, siteDescription } from "../lib/site";
+import "../styles/site.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  article?: boolean;
+  noindex?: boolean;
+  ads?: boolean;
+}
+const {
+  title,
+  description = siteDescription,
+  image = media.social,
+  article = false,
+  noindex = false,
+  ads = false,
+} = Astro.props;
+const pageTitle = title
+  ? `${title} | ${brand}`
+  : `${brand} | قصص لبنانيّة قصيرة`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const nav = [
+  { href: "/", label: "الرئيسية" },
+  { href: "/#episodes", label: "الحكايات" },
+  { href: "/blog/", label: "المدوّنة" },
+  { href: "/about/", label: "عن الناطور" },
+];
+const currentPage = (href: string) =>
+  !href.includes("#") &&
+  (href === "/"
+    ? Astro.url.pathname === "/"
+    : Astro.url.pathname.startsWith(href));
+---
+
+<!doctype html>
+<html lang="ar-LB" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b1326" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/webp" href={media.profile} />
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:locale" content="ar_LB" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={title ?? brand} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {publisherId && !noindex && (
+      <meta name="google-adsense-account" content={publisherId} />
+    )}
+    {ads && episodeAds && (
+      <script
+        async
+        is:inline
+        crossorigin="anonymous"
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${episodeAds.publisherId}`}
+      ></script>
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      انتقل إلى المحتوى
+    </a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <Brand />
+        <nav aria-label="القائمة الرئيسية">
+          {nav.map(({ href, label }) => (
+            <a
+              href={href}
+              aria-current={currentPage(href) ? "page" : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a class="header-follow" href="https://www.youtube.com/@kersi.alnatour">
+          تابعنا على <bdi lang="en">YouTube</bdi>
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <Brand />
+          <p>قصص من الخيال. الأصوات مولّدة بالذكاء الاصطناعي.</p>
+        </div>
+        <div class="footer-links">
+          <SocialLinks />
+          <nav aria-label="روابط الموقع">
+            <a href="/contact/">تواصل معنا</a>
+            <a href="/privacy/">الخصوصية</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

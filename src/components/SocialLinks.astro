@@ -1,0 +1,13 @@
+---
+import { channels } from "../lib/site";
+---
+
+<ul class="social-links" aria-label="حسابات كرسي الناطور">
+  {channels.map((channel) => (
+    <li>
+      <a href={channel.url}>
+        <bdi lang="en">{channel.name}</bdi>
+      </a>
+    </li>
+  ))}
+</ul>

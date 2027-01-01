@@ -1,0 +1,31 @@
+---
+import Arrow from "../../components/Arrow.astro";
+import Reading from "../../layouts/Reading.astro";
+import { listPosts } from "../../lib/content";
+import { postPath } from "../../lib/site";
+
+const posts = await listPosts();
+---
+
+<Reading
+  title="المدوّنة"
+  description="ملاحظات عن كتابة حكايات البناية وتصويرها."
+>
+  <div class="post-list">
+    {posts.map((post) => (
+      <article>
+        <a href={postPath(post.id)}>
+          <div>
+            <h2>
+              <bdi>{post.data.title}</bdi>
+            </h2>
+            <p>
+              <bdi>{post.data.description}</bdi>
+            </p>
+          </div>
+          <Arrow />
+        </a>
+      </article>
+    ))}
+  </div>
+</Reading>
