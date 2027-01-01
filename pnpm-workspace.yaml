@@ -5,3 +5,8 @@ minimumReleaseAgeExclude:
   - astro@7.5.8
 allowBuilds:
   workerd@1.20261217.1: true
+# Patched versions of build-time packages. Remove each once Astro and cf ship it.
+overrides:
+  ws: ^8.23.4
+  domutils: ^4.1.0
+  css-what: ^8.1.0
